@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagram Gallery</title>
+  <meta name="description" content="ไดอะแกรม LINE Chatbot, ระบบเทรดเชิงปริมาณ และระบบสมาชิก Stripe">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f5f5f5; --card: #ffffff; --ink: #2d3142; --muted: #4f5d75;
+      --rule: rgba(45,49,66,0.14); --accent: #bf4520;
+      --sans: 'Geist', 'Noto Sans Thai', system-ui, sans-serif;
+      --serif: 'Instrument Serif', 'Noto Sans Thai', serif;
+      --mono: 'Geist Mono', 'Noto Sans Thai', ui-monospace, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #2d3142; --card: #363b4f; --ink: #f5f5f5; --muted: #bfc0c0; --rule: rgba(245,245,245,0.16); --accent: #f08a59; }
+    }
+    body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.55; }
+    main { max-width: 1040px; margin: 0 auto; padding: 48px 16px 64px; }
+    .eyebrow { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw + 1rem, 3rem); line-height: 1.1; margin: 8px 0 12px; }
+    .lede { color: var(--muted); max-width: 640px; }
+    h2 { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    a.card { display: flex; flex-direction: column; gap: 6px; min-height: 44px; padding: 16px 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; color: inherit; text-decoration: none; transition: border-color .15s; }
+    a.card:hover, a.card:focus-visible { border-color: var(--accent); outline: none; }
+    .type { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .name { font-weight: 600; font-size: 1.02rem; }
+    .desc { font-size: 0.9rem; color: var(--muted); }
+    footer { margin-top: 48px; font-size: 0.82rem; color: var(--muted); font-style: italic; }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Diagram gallery · LINE · Quant · Stripe</p>
+  <h1>ไดอะแกรมและระบบตัวอย่าง</h1>
+  <p class="lede">รวมไดอะแกรม LINE Chatbot ระบบเทรดเชิงปริมาณ และระบบสมาชิกที่ตัดเงินอัตโนมัติด้วย Stripe แต่ละหน้าเป็น HTML ไฟล์เดียว</p>
+
+  <h2>LINE Chatbot</h2>
+  <div class="grid">
+    <a class="card" href="diagrams/line-chatbot-flowchart.html"><span class="type">Flowchart</span><span class="name">LINE Chatbot ตอบข้อความอย่างไร</span><span class="desc">Webhook → ตรวจ signature → FAQ หรือ AI → Reply API</span></a>
+    <a class="card" href="diagrams/line-chatbot-sequence.html"><span class="type">Sequence</span><span class="name">LINE ↔ เซิร์ฟเวอร์ ↔ AI</span><span class="desc">ลำดับข้อความระหว่างผู้ใช้ LINE Platform เซิร์ฟเวอร์บอท และ AI</span></a>
+  </div>
+
+  <h2>Quant Trading</h2>
+  <div class="grid">
+    <a class="card" href="diagrams/options-trade-setup-flowchart.html"><span class="type">Flowchart</span><span class="name">Long Call, Long Put หรือ Hold</span><span class="desc">เลือกเทรดตามทิศทางราคาและสัญญาณยืนยัน</span></a>
+    <a class="card" href="diagrams/quant-options-setup-flowchart.html"><span class="type">Flowchart</span><span class="name">Quant Options Setup</span><span class="desc">กฎตัวเลข EMA, RSI, IV Rank และการบริหารความเสี่ยง</span></a>
+    <a class="card" href="diagrams/quant-system-flowchart.html"><span class="type">Flowchart</span><span class="name">Quant Trading System</span><span class="desc">สมมติฐาน → สถิติ → backtest → Kelly → live</span></a>
+  </div>
+
+  <h2>สมาชิกและ Stripe</h2>
+  <div class="grid">
+    <a class="card" href="diagrams/quant-club-subscription-flowchart.html"><span class="type">Flowchart</span><span class="name">สมาชิก Quant Trading Club</span><span class="desc">สมัคร จ่าย ต่ออายุ แพ็กเกจ 1 / 3 / 6 / 12 เดือน</span></a>
+    <a class="card" href="diagrams/stripe-renewal-sequence.html"><span class="type">Sequence</span><span class="name">ตัดเงินอัตโนมัติด้วย Stripe</span><span class="desc">Checkout, invoice ทุกรอบบิล, webhook สำเร็จ / ไม่ผ่าน</span></a>
+    <a class="card" href="https://github.com/KLonewolfZ/diagram--linestripebots/tree/main/stripe-webhook"><span class="type">Code · Node.js</span><span class="name">Stripe webhook handler</span><span class="desc">โค้ดจริงตามผัง พร้อมชุดทดสอบ (เปิดบน GitHub)</span></a>
+  </div>
+
+  <h2>อื่น ๆ</h2>
+  <div class="grid">
+    <a class="card" href="diagrams/benjakitti-park.html"><span class="type">Axonometric plan</span><span class="name">สวนเบญจกิติ</span><span class="desc">ผังเชิงสัญลักษณ์ ไม่ตามมาตราส่วน</span></a>
+    <a class="card" href="diagrams/benjakitti-park-full.html"><span class="type">Axonometric plan · Full</span><span class="name">สวนเบญจกิติ (ฉบับมีคำอธิบาย)</span><span class="desc">ผังเดียวกันพร้อมการ์ดอธิบาย</span></a>
+  </div>
+
+  <footer>ไดอะแกรมเกี่ยวกับการเทรดใช้เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน · สร้างด้วย <a href="https://github.com/cathrynlavery/diagram-design">diagram-design</a></footer>
+</main>
+</body>
+</html>
