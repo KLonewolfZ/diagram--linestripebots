@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quant Trading System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans Thai', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Sans Thai', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans Thai', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    .rules { display: grid; grid-template-columns: 1.15fr 1fr 0.9fr; gap: 12px; margin-top: 1.5rem; }
+    .card { background: #ffffff; border: 1px solid rgba(45,49,66,0.14); border-radius: 6px; padding: 14px 16px; }
+    .card h3 { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 8px; }
+    .card.focal h3 { color: var(--color-accent); }
+    .card ul { list-style: none; font-size: 0.82rem; line-height: 1.6; }
+    .card code { font-family: var(--font-mono); font-size: 0.76rem; }
+    .note { margin-top: 1rem; font-size: 0.8rem; color: var(--color-muted); font-style: italic; }
+    @media (max-width: 720px) { .rules { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · Quantitative trading system</p>
+    <h1>Quant System: จากสมมติฐานสู่การเทรดจริง</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="quant-system-flowchart-title quant-system-flowchart-desc">
+        <title id="quant-system-flowchart-title">Quant System: จากสมมติฐานสู่การเทรดจริง</title>
+        <desc id="quant-system-flowchart-desc">Flowchart of a quantitative trading system: form a hypothesis, prepare log returns, build a z-score signal, test statistical significance and loop back if it fails, run a walk-forward backtest, discard the strategy if out-of-sample Sharpe or drawdown fail, size positions with half Kelly, then trade live while monitoring VaR and drift.</desc>
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+        <line x1="500" y1="88" x2="500" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="168" x2="500" y2="200" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="248" x2="500" y2="280" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="376" x2="500" y2="408" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="456" x2="500" y2="488" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="584" x2="500" y2="616" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="664" x2="500" y2="696" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 600 328 L 712 328 Q 720 328 720 320 L 720 232 Q 720 224 712 224 L 624 224" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="600" y1="536" x2="720" y2="536" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="620" y="308" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="656" y="317" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle" letter-spacing="0.12em">NO · REVISE</text>
+        <rect x="508" y="386" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="524" y="395" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+        <rect x="648" y="516" width="24" height="12" rx="2" fill="#f5f5f5"/><text x="660" y="525" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+        <rect x="508" y="594" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="524" y="603" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+        <rect x="380" y="40" width="240" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="500" y="62" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">ตั้งสมมติฐาน (Hypothesis)</text>
+        <text x="500" y="77" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">H₀: ค่าเฉลี่ยผลตอบแทน = 0</text>
+        <rect x="380" y="120" width="240" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="142" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">เตรียมข้อมูล</text>
+        <text x="500" y="157" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">rₜ = ln(Pₜ / Pₜ₋₁) · แบ่ง IS / OOS</text>
+        <rect x="380" y="200" width="240" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="222" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">สร้างสัญญาณ (Alpha model)</text>
+        <text x="500" y="237" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">z = (P − μ₂₀) / σ₂₀</text>
+        <polygon points="500,280 600,328 500,376 400,328" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="322" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Edge มีนัยสำคัญ</text>
+        <text x="500" y="337" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">ทางสถิติ?</text>
+        <text x="500" y="352" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">t &gt; 2 · p &lt; 0.05</text>
+        <rect x="380" y="408" width="240" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="430" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Backtest แบบ Walk-forward</text>
+        <text x="500" y="445" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">รวมค่าธรรมเนียม + slippage</text>
+        <polygon points="500,488 600,536 500,584 400,536" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+        <text x="500" y="526" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">ผ่านเกณฑ์</text>
+        <text x="500" y="541" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Out-of-sample?</text>
+        <text x="500" y="556" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">Sharpe &gt; 1 · MDD &lt; 20%</text>
+        <rect x="720" y="512" width="160" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="800" y="534" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">ทิ้งกลยุทธ์</text>
+        <text x="800" y="549" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">กัน overfitting</text>
+        <rect x="380" y="616" width="240" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="638" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">กำหนดขนาดสถานะ</text>
+        <text x="500" y="653" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">½ Kelly: f = ½ · μ / σ²</text>
+        <rect x="380" y="696" width="240" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="500" y="718" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Live + Monitor</text>
+        <text x="500" y="733" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">VaR95 = μ − 1.645σ · drift</text>
+        <line x1="40" y1="776" x2="960" y2="776" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="792" fill="#4f5d75" font-size="8" font-family="'Geist Mono', 'Noto Sans Thai', monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+        <rect x="40" y="808" width="24" height="12" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="72" y="818" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">เริ่ม / จบ</text>
+        <rect x="180" y="808" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="212" y="818" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">ขั้นตอน</text>
+        <polygon points="316,814 328,808 340,814 328,820" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="818" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">ด่านทดสอบทางสถิติ</text>
+        <polygon points="496,814 508,808 520,814 508,820" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/><text x="532" y="818" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">ด่านที่ตัดกลยุทธ์ทิ้งมากที่สุด</text>
+        <line x1="700" y1="816" x2="728" y2="816" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/><text x="736" y="818" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">วนกลับไปปรับสัญญาณ</text>
+      </svg>
+    </div>
+    <div class="rules">
+      <div class="card focal"><h3>สถิติที่ใช้ตัดสิน</h3><ul>
+        <li><b>t-stat:</b> <code>t = r̄ / (s / √n)</code> ต้อง <code>&gt; 2</code></li>
+        <li><b>Sharpe (ต่อปี):</b> <code>√252 · r̄ / s</code> ต้อง <code>&gt; 1</code></li>
+        <li><b>Max drawdown:</b> <code>max(peak − equity) / peak</code> ต้อง <code>&lt; 20%</code></li>
+        <li>ทดสอบหลายตัวแปร ให้ปรับ p-value (Bonferroni)</li></ul></div>
+      <div class="card"><h3>สูตรสัญญาณและข้อมูล</h3><ul>
+        <li>Log return <code>rₜ = ln(Pₜ / Pₜ₋₁)</code></li>
+        <li>Z-score <code>z = (P − μ₂₀) / σ₂₀</code></li>
+        <li>เข้า Long เมื่อ <code>z &lt; −2</code>, Short เมื่อ <code>z &gt; +2</code>, ออกเมื่อ <code>|z| &lt; 0.5</code></li>
+        <li>แบ่งข้อมูล IS 70% / OOS 30%</li></ul></div>
+      <div class="card"><h3>ความเสี่ยงและ Monitor</h3><ul>
+        <li>Kelly <code>f* = μ / σ²</code> ใช้แค่ครึ่งเดียว</li>
+        <li>VaR 95% <code>= μ − 1.645σ</code></li>
+        <li>หยุดระบบถ้า Sharpe live ต่ำกว่า backtest เกิน 50%</li></ul></div>
+    </div>
+    <p class="note">ตัวเลขทั้งหมดเป็นค่าตั้งต้นตัวอย่าง ควรปรับและทดสอบกับข้อมูลจริง · เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</body>
+</html>

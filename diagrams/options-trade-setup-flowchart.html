@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade setup: Long Call, Long Put หรือ Hold</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans Thai', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Sans Thai', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans Thai', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · Options trade setup</p>
+    <h1>Long Call, Long Put หรือ Hold?</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 616" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="options-setup-flowchart-title options-setup-flowchart-desc">
+        <title id="options-setup-flowchart-title">Long Call, Long Put หรือ Hold?</title>
+        <desc id="options-setup-flowchart-desc">Flowchart for choosing an options trade: check the chart, read the price direction, then enter a long call on a confirmed uptrend, a long put on a confirmed downtrend, or hold when the market is sideways or the signal is unconfirmed.</desc>
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+        <line x1="500" y1="88" x2="500" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="168" x2="500" y2="192" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 400 240 L 208 240 Q 200 240 200 248 L 200 328" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 600 240 L 792 240 Q 800 240 800 248 L 800 328" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="288" x2="500" y2="352" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="300" y1="376" x2="400" y2="376" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="700" y1="376" x2="600" y2="376" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="200" y1="424" x2="200" y2="464" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="800" y1="424" x2="800" y2="464" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="272" y="220" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="300" y="229" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">BULLISH</text>
+        <rect x="672" y="220" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="700" y="229" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">BEARISH</text>
+        <rect x="508" y="314" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="540" y="323" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">SIDEWAYS</text>
+        <rect x="338" y="356" width="24" height="12" rx="2" fill="#f5f5f5"/><text x="350" y="365" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+        <rect x="638" y="356" width="24" height="12" rx="2" fill="#f5f5f5"/><text x="650" y="365" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+        <rect x="208" y="438" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="224" y="447" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+        <rect x="808" y="438" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="824" y="447" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+        <rect x="400" y="40" width="200" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="500" y="62" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">เริ่มวิเคราะห์ก่อนเข้าเทรด</text>
+        <text x="500" y="77" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">pre-trade</text>
+        <rect x="400" y="120" width="200" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="142" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">เช็คกราฟและข้อมูล</text>
+        <text x="500" y="157" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">trend · S/R · IV</text>
+        <polygon points="500,192 600,240 500,288 400,240" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+        <text x="500" y="238" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">ทิศทางราคา</text>
+        <text x="500" y="253" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">เป็นแบบไหน?</text>
+        <polygon points="200,328 300,376 200,424 100,376" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="200" y="370" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">สัญญาณขาขึ้น</text>
+        <text x="200" y="385" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">ยืนยันครบ?</text>
+        <text x="200" y="400" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">breakout · volume</text>
+        <polygon points="800,328 900,376 800,424 700,376" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="800" y="370" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">สัญญาณขาลง</text>
+        <text x="800" y="385" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">ยืนยันครบ?</text>
+        <text x="800" y="400" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">breakdown · volume</text>
+        <rect x="400" y="352" width="200" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="500" y="374" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Hold / รอ</text>
+        <text x="500" y="389" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ไม่เปิดสถานะใหม่</text>
+        <rect x="100" y="464" width="200" height="56" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="200" y="488" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Long Call</text>
+        <text x="200" y="504" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ซื้อ Call · ตั้ง SL/TP</text>
+        <rect x="700" y="464" width="200" height="56" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="800" y="488" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Long Put</text>
+        <text x="800" y="504" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ซื้อ Put · ตั้ง SL/TP</text>
+        <line x1="40" y1="552" x2="960" y2="552" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="568" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+        <rect x="40" y="584" width="24" height="12" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="72" y="594" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">เริ่ม / ผลลัพธ์</text>
+        <rect x="200" y="584" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="232" y="594" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">ขั้นตอน</text>
+        <polygon points="336,590 348,584 360,590 348,596" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="372" y="594" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">การตัดสินใจ</text>
+        <polygon points="496,590 508,584 520,590 508,596" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/><text x="532" y="594" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">จุดตัดสินใจสำคัญที่สุด</text>
+      </svg>
+      <p style="margin-top:1rem;font-size:0.8rem;color:#4f5d75;font-style:italic">ผังนี้ใช้เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</p>
+    </div>
+  </div>
+</body>
+</html>

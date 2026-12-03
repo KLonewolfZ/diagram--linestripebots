@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quant Options Setup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', 'Noto Sans Thai', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Sans Thai', serif;
+      --font-mono:     'Geist Mono', 'Noto Sans Thai', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+    .rules { display: grid; grid-template-columns: 1.15fr 1fr 0.9fr; gap: 12px; margin-top: 1.5rem; }
+    .card { background: #ffffff; border: 1px solid rgba(45,49,66,0.14); border-radius: 6px; padding: 14px 16px; }
+    .card h3 { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 8px; }
+    .card.focal h3 { color: var(--color-accent); }
+    .card ul { list-style: none; font-size: 0.82rem; line-height: 1.6; }
+    .card code { font-family: var(--font-mono); font-size: 0.76rem; }
+    .note { margin-top: 1rem; font-size: 0.8rem; color: var(--color-muted); font-style: italic; }
+    @media (max-width: 720px) { .rules { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · Quantitative options setup</p>
+    <h1>Quant Setup: Long Call, Long Put หรือ Hold</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 696" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="quant-options-flowchart-title quant-options-flowchart-desc">
+        <title id="quant-options-flowchart-title">Quant Setup: Long Call, Long Put หรือ Hold</title>
+        <desc id="quant-options-flowchart-desc">Rule-based options flowchart: after the daily close, compute EMA, RSI and IV Rank; a bull signal with IV Rank at or below 40 buys a call, a bear signal with the same IV filter buys a put, and a neutral signal or expensive IV means hold; entries are sized to risk at most 1 percent with fixed stop and target.</desc>
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+        <line x1="500" y1="88" x2="500" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="168" x2="500" y2="192" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 400 240 L 208 240 Q 200 240 200 248 L 200 328" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 600 240 L 792 240 Q 800 240 800 248 L 800 328" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="500" y1="288" x2="500" y2="352" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="300" y1="376" x2="400" y2="376" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="700" y1="376" x2="600" y2="376" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="200" y1="424" x2="200" y2="464" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="800" y1="424" x2="800" y2="464" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 200 512 L 200 568 Q 200 576 208 576 L 400 576" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 800 512 L 800 568 Q 800 576 792 576 L 600 576" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="280" y="220" width="40" height="12" rx="2" fill="#f5f5f5"/><text x="300" y="229" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">BULL</text>
+        <rect x="680" y="220" width="40" height="12" rx="2" fill="#f5f5f5"/><text x="700" y="229" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">BEAR</text>
+        <rect x="508" y="314" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="536" y="323" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NEUTRAL</text>
+        <rect x="338" y="356" width="24" height="12" rx="2" fill="#f5f5f5"/><text x="350" y="365" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+        <rect x="638" y="356" width="24" height="12" rx="2" fill="#f5f5f5"/><text x="650" y="365" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+        <rect x="208" y="436" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="224" y="445" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+        <rect x="808" y="436" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="824" y="445" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+        <rect x="400" y="40" width="200" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="500" y="62" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">สแกนหลังปิดตลาด</text>
+        <text x="500" y="77" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">daily close · option chain</text>
+        <rect x="400" y="120" width="200" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="500" y="142" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">คำนวณตัวชี้วัด</text>
+        <text x="500" y="157" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">EMA20/50 · RSI14 · IVR</text>
+        <polygon points="500,192 600,240 500,288 400,240" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/>
+        <text x="500" y="238" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">สัญญาณตามกฎ</text>
+        <text x="500" y="253" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">ออกมาแบบไหน?</text>
+        <polygon points="200,328 300,376 200,424 100,376" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="200" y="374" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">IV Rank ≤ 40?</text>
+        <text x="200" y="390" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">premium ไม่แพง</text>
+        <polygon points="800,328 900,376 800,424 700,376" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="800" y="374" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">IV Rank ≤ 40?</text>
+        <text x="800" y="390" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">premium ไม่แพง</text>
+        <rect x="400" y="352" width="200" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="500" y="374" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Hold / ไม่เทรด</text>
+        <text x="500" y="389" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">รอสแกนรอบถัดไป</text>
+        <rect x="100" y="464" width="200" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="200" y="486" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Long Call</text>
+        <text x="200" y="501" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">Δ 0.40–0.60 · DTE 30–45</text>
+        <rect x="700" y="464" width="200" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="800" y="486" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">Long Put</text>
+        <text x="800" y="501" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">Δ −0.60 ถึง −0.40 · DTE 30–45</text>
+        <rect x="400" y="552" width="200" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="500" y="574" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans Thai', sans-serif" text-anchor="middle">ส่งคำสั่ง + บันทึกผล</text>
+        <text x="500" y="589" fill="#4f5d75" font-size="9" font-family="'Geist Mono', 'Noto Sans Thai', monospace" text-anchor="middle">risk ≤ 1% · SL −50% · TP +100%</text>
+        <line x1="40" y1="632" x2="960" y2="632" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="648" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+        <rect x="40" y="664" width="24" height="12" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="72" y="674" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">เริ่ม / จบ</text>
+        <rect x="180" y="664" width="24" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="212" y="674" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">ขั้นตอน</text>
+        <polygon points="316,670 328,664 340,670 328,676" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="674" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">เงื่อนไขเชิงตัวเลข</text>
+        <polygon points="496,670 508,664 520,670 508,676" fill="rgba(191,69,32,0.06)" stroke="#bf4520" stroke-width="1"/><text x="532" y="674" fill="#4f5d75" font-size="8.5" font-family="'Geist', 'Noto Sans Thai', sans-serif">ตัวกำหนดทิศทาง (ดูกฎด้านล่าง)</text>
+      </svg>
+    </div>
+    <div class="rules">
+      <div class="card focal"><h3>กฎสัญญาณ (ทุกข้อต้องจริง)</h3><ul>
+        <li><b>BULL:</b> <code>EMA20 &gt; EMA50</code>, <code>Close &gt; EMA20</code>, <code>RSI14 &gt; 55</code></li>
+        <li><b>BEAR:</b> <code>EMA20 &lt; EMA50</code>, <code>Close &lt; EMA20</code>, <code>RSI14 &lt; 45</code></li>
+        <li><b>NEUTRAL:</b> ไม่เข้าเงื่อนไขใดเลย</li>
+        <li><b>IV gate:</b> <code>IV Rank (252d) ≤ 40</code></li></ul></div>
+      <div class="card"><h3>เลือกสัญญา</h3><ul>
+        <li>Delta <code>0.40–0.60</code> (Put ใช้ค่าลบ)</li>
+        <li>DTE <code>30–45</code> วัน</li>
+        <li>Open interest <code>≥ 500</code></li>
+        <li>Bid-ask spread <code>≤ 5%</code> ของ mid</li></ul></div>
+      <div class="card"><h3>บริหารความเสี่ยง</h3><ul>
+        <li>เบี้ยที่จ่าย <code>≤ 1%</code> ของพอร์ต</li>
+        <li>SL <code>−50%</code> / TP <code>+100%</code></li>
+        <li>ปิดเมื่อ <code>DTE ≤ 14</code> หรือสัญญาณกลับทิศ</li></ul></div>
+    </div>
+    <p class="note">ตัวเลขทั้งหมดเป็นค่าตั้งต้นตัวอย่าง ควร backtest ก่อนใช้จริง · เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</body>
+</html>
